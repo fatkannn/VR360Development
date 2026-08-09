@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Project Title</title>
+<meta charset="utf-8">
+<meta name="viewport" content="target-densitydpi=device-dpi, width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, minimal-ui, viewport-fit=cover" />
+<style> @-ms-viewport { width: device-width; } </style>
+<link rel="stylesheet" href="vendor/reset.min.css">
+<link rel="stylesheet" href="design-tokens.css">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="multiple-scenes menu-active">
+
+<div id="mainMenu">
+  <div id="buildVersionBadge">build v31 — Cardboard VR</div>
+  <div id="mainMenuContent">
+    <h1 id="mainMenuTitle">Draft VG BG</h1>
+    <p id="mainMenuDescription">Jelajahi tur VR 360° ini dengan Google Cardboard. Mode Split Screen VR aktif otomatis saat Anda menekan Mulai — nonaktifkan lewat menu Pengaturan bila ingin melihat tanpa headset.</p>
+    <div id="mainMenuButtons">
+      <a href="javascript:void(0)" id="startTourBtn">Mulai</a>
+      <a href="javascript:void(0)" id="guideBtn">Panduan</a>
+    </div>
+    <div id="mainMenuSecondaryButtons">
+      <a href="javascript:void(0)" id="exitBtn">Keluar</a>
+    </div>
+  </div>
+  <a href="javascript:void(0)" id="adminEditBtn" title="Masuk ke CMS">
+    <img class="icon" src="img/info.png">
+  </a>
+</div>
+
+<!-- Shown only while Split Screen VR is active and the device is
+     portrait — a physical Cardboard viewer needs the phone landscape
+     (its two lenses sit side by side). Normal (non-split) mode works
+     fine in either orientation, so this prompt only gates split mode. -->
+<div id="rotatePrompt">
+  <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="7" y="2" width="10" height="20" rx="2"></rect>
+    <path d="M11 18h2"></path>
+    <path d="M3 8l-2 2 2 2" transform="translate(1,-1)"></path>
+  </svg>
+  <p>Putar HP ke landscape untuk mode Split Screen VR</p>
+</div>
+
+<!-- The one real, interactive panorama view — single Marzipano viewer,
+     single set of hotspots. Fills the screen normally; when Split
+     Screen VR is on (see #mirrorPanel and body.split-screen-active in
+     style.css), this becomes the left half and a purely-visual mirror
+     of it appears on the right — see initMirrorPanel() in index.js. -->
+<div id="viewport">
+  <div id="pano"></div>
+  <canvas id="distortionCanvasMain"></canvas>
+  <div id="gazeCursor" class="gazeCursor tourGazeCursor">
+    <svg viewBox="0 0 40 40" width="40" height="40">
+      <circle class="gaze-track" cx="20" cy="20" r="18" />
+      <circle class="gaze-progress" cx="20" cy="20" r="18" />
+      <circle class="gaze-dot" cx="20" cy="20" r="3" />
+    </svg>
+  </div>
+</div>
+
+<!-- Visual-only mirror of #viewport for Split Screen VR — no
+     independent Marzipano instance, no independent hotspot/gaze logic.
+     Every frame it copies the SAME rendered pixels from the single
+     Marzipano canvas above, and lightweight "ghost" hotspot pins +
+     popup clones are position-synced to match (see initMirrorPanel()).
+     All actual input (gaze, dwell, clicks) happens only in #viewport;
+     this panel is display-only. -->
+<div id="mirrorPanel">
+  <canvas id="distortionCanvasMirror"></canvas>
+  <div id="mirrorHotspotLayer"></div>
+  <div class="gazeCursor tourGazeCursor visible">
+    <svg viewBox="0 0 40 40" width="40" height="40">
+      <circle class="gaze-track" cx="20" cy="20" r="18" />
+      <circle class="gaze-progress mirror-progress" cx="20" cy="20" r="18" />
+      <circle class="gaze-dot" cx="20" cy="20" r="3" />
+    </svg>
+  </div>
+</div>
+
+<a href="javascript:void(0)" id="backToMenuBtn">
+  <img class="icon" src="img/left.png">
+  <span class="text">Menu Utama</span>
+</a>
+
+<!-- Main-menu gaze crosshair — the main menu is intentionally never
+     part of Split Screen VR (it's a pre-tour navigation screen, read
+     normally rather than through Cardboard lenses), so it keeps its
+     own single, viewport-centered crosshair, unrelated to the
+     in-tour crosshair(s) above. -->
+<div class="gazeCursor" id="menuGazeCursorEl">
+  <svg viewBox="0 0 40 40" width="40" height="40">
+    <circle class="gaze-track" cx="20" cy="20" r="18" />
+    <circle class="gaze-progress" cx="20" cy="20" r="18" />
+    <circle class="gaze-dot" cx="20" cy="20" r="3" />
+  </svg>
+</div>
+
+<div id="titleBar">
+  <h1 class="sceneName"></h1>
+</div>
+
+<a href="javascript:void(0)" id="autorotateToggle">
+  <img class="icon off" src="img/play.png">
+  <img class="icon on" src="img/pause.png">
+</a>
+
+<a href="javascript:void(0)" id="gyroToggle">
+  <img class="icon off" src="img/play.png">
+  <img class="icon on" src="img/pause.png">
+</a>
+
+<div id="adminLoginOverlay">
+  <div id="adminLoginBox">
+    <div class="popup-close" id="adminLoginClose">&times;</div>
+    <h2 class="popup-title">Masuk sebagai Admin</h2>
+    <label class="admin-login-label">ID</label>
+    <input type="text" id="adminLoginId" autocomplete="off">
+    <label class="admin-login-label">Password</label>
+    <input type="password" id="adminLoginPassword" autocomplete="off">
+    <div id="adminLoginError"></div>
+    <a href="javascript:void(0)" id="adminLoginSubmit" class="admin-login-submit-btn">Masuk</a>
+  </div>
+</div>
+
+<script src="vendor/screenfull.min.js" ></script>
+<script src="vendor/bowser.min.js" ></script>
+<script src="vendor/marzipano.js" ></script>
+
+<script src="scorm-api.js"></script>
+<script src="learning-engine.js"></script>
+<script src="data.js"></script>
+<script src="index.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+/*
+ * design-tokens.css
+ * Shared token system for the "modern SaaS dashboard" visual direction
+ * applied to both index.html (the learner-facing tour) and cms.html
+ * (the admin dashboard). Keeping the tokens here means both surfaces
+ * stay visually consistent and easy to retune from one place.
+ */
+
+:root {
+  /* ---- Brand colors (from brief) ---- */
+  --color-bg: #FFFFFF;
+  --color-primary: #FFC107;       /* yellow — primary actions, active state */
+  --color-primary-hover: #F2B300;
+  --color-primary-ink: #1E1E1E;   /* text placed on top of the yellow */
+  --color-secondary: #1E1E1E;     /* near-black — headings, body text */
+  --color-accent: #2563EB;        /* blue — links, informational state */
+  --color-accent-hover: #1D4ED8;
+
+  /* ---- Derived neutrals (extend the 3-color brief into a usable UI) ---- */
+  --color-ink: #1E1E1E;
+  --color-ink-muted: #5B5F66;
+  --color-ink-faint: #8A8F98;
+  --color-border: #E7E8EC;
+  --color-border-strong: #D6D8DE;
+  --color-surface: #FFFFFF;
+  --color-surface-sunken: #F7F7F8;
+  --color-surface-hover: #F1F2F4;
+
+  /* ---- Semantic ---- */
+  --color-success: #16A34A;
+  --color-success-bg: #EFFBF3;
+  --color-danger: #DC2626;
+  --color-danger-bg: #FDECEC;
+  --color-warning-bg: #FFF7E0;
+
+  /* ---- Radius (brief: 12px rounded corners) ---- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  /* ---- Shadow (brief: soft shadows) ---- */
+  --shadow-sm: 0 1px 2px rgba(20, 21, 26, 0.04);
+  --shadow-md: 0 1px 2px rgba(20, 21, 26, 0.04), 0 8px 24px rgba(20, 21, 26, 0.06);
+  --shadow-lg: 0 4px 12px rgba(20, 21, 26, 0.06), 0 16px 40px rgba(20, 21, 26, 0.10);
+  --shadow-focus: 0 0 0 3px rgba(37, 99, 235, 0.25);
+  --shadow-focus-primary: 0 0 0 3px rgba(255, 193, 7, 0.35);
+
+  /* ---- Typography (brief: Inter) ---- */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+
+  /* ---- Motion ---- */
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-fast: 0.15s;
+  --duration-base: 0.22s;
+}

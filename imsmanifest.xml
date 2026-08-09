@@ -1,0 +1,39 @@
+<?xml version="1.0" standalone="no" ?>
+<manifest identifier="com.bogalearning.vrtour.projecttitle" version="1"
+  xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd
+                       http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+
+  <organizations default="ORG-vrtour">
+    <organization identifier="ORG-vrtour">
+      <title>VR Tour - Project Title</title>
+      <item identifier="ITEM-vrtour" identifierref="RES-vrtour">
+        <title>VR Tour - Project Title</title>
+      </item>
+    </organization>
+  </organizations>
+
+  <resources>
+    <resource identifier="RES-vrtour" type="webcontent" adlcp:scormtype="sco" href="index.html">
+      <file href="index.html"/>
+      <file href="style.css"/>
+      <file href="design-tokens.css"/>
+      <file href="fonts.css"/>
+      <file href="data.js"/>
+      <file href="index.js"/>
+      <file href="scorm-api.js"/>
+      <file href="learning-engine.js"/>
+      <file href="vendor/marzipano.js"/>
+      <file href="vendor/bowser.min.js"/>
+      <file href="vendor/screenfull.min.js"/>
+      <file href="vendor/reset.min.css"/>
+    </resource>
+  </resources>
+</manifest>
